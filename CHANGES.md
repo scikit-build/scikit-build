@@ -37,6 +37,7 @@ Breaking changes:
 
 - Repair `add_f2py_target` argument handling and the F2PY version regex in {pr}`1216`
 - Fix the `python_modules_header` include-dir output variable and drop a debug print in {pr}`1217`
+- Rebuild uv editable installs when `skbuild/_version.py` is missing in {pr}`1237`
 
 ### Documentation
 
@@ -44,9 +45,12 @@ Breaking changes:
 - Recommend the scikit-build-core setuptools backend in {pr}`1213`
 - Switch to furo, matching scikit-build-core, in {pr}`1208`
 - Convert changelog and README to Markdown with MyST in {pr}`1198`
+- Convert `docs/index.rst` to Markdown in {pr}`1233`
+- Fetch full git history for Read the Docs builds in {pr}`1223`
 
 ### Testing
 
+- The `test`, `cov`, `docs`, and `doctest` extras were removed; development dependencies now use PEP 735 dependency groups in the repository.
 - Trim the suite now that the backend lives in scikit-build-core in {pr}`1211`
 - Tolerate CMake 4 install path normalization in {pr}`1205`
 - Split the test matrix per Python version in {pr}`1209`
@@ -59,8 +63,10 @@ Breaking changes:
 - Pin GitHub Actions to commit SHAs and harden workflows in {pr}`1219` and {pr}`1221`
 - Drop ref-names from `.git_archival.txt` in {pr}`1220`
 - Packit maintenance in {pr}`1201`
-- Bump the actions group in {pr}`1200` and {pr}`1204`
-- Pre-commit autoupdate in {pr}`1199`, {pr}`1203`, and {pr}`1206`
+- Use dependency groups and add pre-commit.ci config in {pr}`1224`
+- Adopt GitHub Actions workflow lockfiles in {pr}`1242`
+- Bump the actions group in {pr}`1200`, {pr}`1204`, {pr}`1232`, {pr}`1234`, {pr}`1238`, and {pr}`1240`
+- Pre-commit autoupdate in {pr}`1199`, {pr}`1203`, {pr}`1206`, {pr}`1225`, {pr}`1235`, and {pr}`1239`
 
 ## Scikit-build 0.19.1
 
