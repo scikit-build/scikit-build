@@ -83,6 +83,5 @@ repos:
     - ninja
     - packaging
     - pytest<8
-    - tomli
     - types-requests
     - types-setuptools

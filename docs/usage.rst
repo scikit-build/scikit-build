@@ -131,7 +131,7 @@ following in your project's ``setup.py`` file::
         author='The scikit-build team',
         license="MIT",
         packages=['hello'],
-        python_requires=">=3.10",
+        python_requires=">=3.11",
     )
 
 Your project now uses scikit-build instead of setuptools.
@@ -175,7 +175,7 @@ If you want to see the detail of installation::
 Try your new extension::
 
     $ python
-    Python 3.10.4 (main, Jun 29 2022, 12:14:53) [GCC 11.2.0] on linux
+    Python 3.11.4 (main, Jun 7 2023, 11:20:41) [GCC 11.2.0] on linux
     Type "help", "copyright", "credits" or "license" for more information.
     >>> import hello
     >>> hello.hello("scikit-build")

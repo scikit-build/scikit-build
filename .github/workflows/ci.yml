@@ -36,9 +36,9 @@ jobs:
       # Minimum and maximum stable Python on all OS's, other versions on Linux.
       matrix:
         runs-on: [ubuntu-latest, macos-15-intel, windows-2022, windows-latest]
-        python: ["3.10", "3.14"]
+        python: ["3.11", "3.14"]
         include:
-        - { runs-on: ubuntu-latest, python: "3.11" }
+        - { runs-on: ubuntu-latest, python: "3.12" }
         - { runs-on: ubuntu-latest, python: "3.13" }
         - { runs-on: ubuntu-latest, python: "3.15" }
 

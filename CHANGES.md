@@ -25,13 +25,14 @@ Breaking changes:
 - Editable installs (`pip install -e .`) require `editable.mode = "inplace"` in the `[tool.scikit-build]` table of `pyproject.toml`.
 - CMake generator probing (including Visual Studio discovery) was removed; CMake's own default generator selection applies, and `CMAKE_GENERATOR` overrides it.
 - Dependencies changed to `scikit-build-core[setuptools]`; `distro`, `wheel`, and `tomli` were dropped.
-- Python 3.8 and 3.9 support was dropped; Python 3.10+ is required.
+- Python 3.8, 3.9, and 3.10 support was dropped; Python 3.11+ is required.
 
 ### Features
 
 - Use scikit-build-core's setuptools plugin as the backend in {pr}`1185`
 - Drop Python 3.8 support in {pr}`1207`
 - Drop Python 3.9 support in {pr}`1210`
+- Drop Python 3.10 support in {pr}`1244`
 
 ### Bug fixes
 

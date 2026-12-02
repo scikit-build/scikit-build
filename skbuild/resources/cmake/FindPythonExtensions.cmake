@@ -254,10 +254,7 @@ include(targetLinkLibrariesWithDynamicLookup)
 
 set(_command "
 import sys
-if sys.version_info >= (3, 10):
-    import sysconfig
-else:
-    import distutils.sysconfig
+import sysconfig
 
 import itertools
 import os
@@ -269,10 +266,7 @@ rel_result = None
 candidate_lists = []
 
 try:
-    if sys.version_info >= (3, 10):
-        candidate_lists.append((sysconfig.get_paths()['purelib'],))
-    else:
-        candidate_lists.append((distutils.sysconfig.get_python_lib(),))
+    candidate_lists.append((sysconfig.get_paths()['purelib'],))
 except AttributeError: pass
 
 try:
@@ -293,10 +287,7 @@ for candidate in candidates:
         rel_result = rel_candidate
         break
 
-if sys.version_info >= (3, 10):
-    ext_suffix = sysconfig.get_config_var('EXT_SUFFIX')
-else:
-    ext_suffix = distutils.sysconfig.get_config_var('EXT_SUFFIX')
+ext_suffix = sysconfig.get_config_var('EXT_SUFFIX')
 sys.stdout.write(\";\".join((
     os.sep,
     os.pathsep,

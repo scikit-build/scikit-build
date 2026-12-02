@@ -14,7 +14,7 @@ nox.options.default_venv_backend = "uv|virtualenv"
 PYPROJECT = nox.project.load_toml("pyproject.toml")
 PYTHON_VERSIONS = nox.project.python_versions(PYPROJECT)
 
-PYTHON_ALL_VERSIONS = [*PYTHON_VERSIONS, "pypy3.10", "pypy3.11"]
+PYTHON_ALL_VERSIONS = [*PYTHON_VERSIONS, "pypy3.11"]
 
 SKBUILD_CORE_REQ = os.environ.get("SKBUILD_CORE_REQ", "scikit-build-core[setuptools]>=1.0")
 
@@ -203,16 +203,12 @@ def downstream(session: nox.Session) -> None:
     # If running in manylinux:
     #   docker run --rm -v $PWD:/sk -w /sk -t quay.io/pypa/manylinux2014_x86_64:latest \
     #       pipx run --system-site-packages nox -s downstream -- https://github.com/...
-    # (requires tomli, so allowing access to system-site-packages)
 
     parser = argparse.ArgumentParser(prog=f"{Path(sys.argv[0]).name} -s downstream")
     parser.add_argument("path", help="Location to git clone from")
     args, remaining = parser.parse_known_args(session.posargs)
 
-    if sys.version_info < (3, 11):
-        import tomli as tomllib
-    else:
-        import tomllib
+    import tomllib
 
     tmp_dir = Path(session.create_tmp())
     proj_dir = tmp_dir / "git"
