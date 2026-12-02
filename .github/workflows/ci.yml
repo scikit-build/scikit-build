@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-    - uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1
+    - uses: actions/setup-python@v7.1.0
+    - uses: pre-commit/action@v3.0.1
 
   tests:
     runs-on: ${{ matrix.runs-on }}
@@ -44,12 +44,12 @@ jobs:
 
     name: Tests on 🐍 ${{ matrix.python }} • ${{ matrix.runs-on }}
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+    - uses: astral-sh/setup-uv@v10.3.2
 
     - name: Set environment for Fortran compiler on MacOS
       if: runner.os == 'macOS'
@@ -58,7 +58,7 @@ jobs:
         echo "FC=gfortran" >> $GITHUB_ENV
 
     - name: Setup nox
-      uses: wntrblm/nox@afa3983bbac3143bab5c8406244327581f76a3d7 # 2026.10.20
+      uses: wntrblm/nox@2026.10.20
       with:
         python-versions: "${{ matrix.python }}"
 
@@ -76,7 +76,7 @@ jobs:
       run: nox -s "tests-$PYTHON" -- --cov --cov-report=xml --cov-report=term --durations=20
 
     - name: Upload coverage report
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@v7.1.1
       with:
         name: ${{ matrix.runs-on }}-${{ matrix.python }}
         verbose: true
@@ -88,12 +88,12 @@ jobs:
     timeout-minutes: 120
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: cygwin/cygwin-install-action@5a1b0cd107181fa6bb6bf3f90d500f4fb3132f18 # v7.0.0
+    - uses: cygwin/cygwin-install-action@v7.0.0
       with:
         platform: x86_64
         packages: cmake ninja git make gcc-g++ gcc-fortran python312 python312-devel python312-pip
@@ -118,17 +118,17 @@ jobs:
         runs-on: [ubuntu-latest, macos-latest, windows-latest]
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: yezz123/setup-uv@ab6be5a42627f19dc36e57b548592a5e52cece4a # v4.1
+    - uses: yezz123/setup-uv@v4.1
 
     - name: Setup nox
-      uses: wntrblm/nox@afa3983bbac3143bab5c8406244327581f76a3d7 # 2026.10.20
+      uses: wntrblm/nox@2026.10.20
 
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+    - uses: actions/setup-python@v7.1.0
       with:
         python-version: pypy3.11-v7.3.22
 
@@ -140,7 +140,7 @@ jobs:
         nox -s tests-pypy3.11 -- --cov --cov-report=xml --cov-report=term --durations=20 "${deselect[@]}"
 
     - name: Upload coverage report
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@v7.1.1
       with:
         name: ${{ runner.os }}-pypy3.11
         verbose: true
@@ -156,12 +156,12 @@ jobs:
         runs-on: [ubuntu-latest, macos-latest, windows-latest]
 
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         repository: scikit-build/scikit-build-sample-projects
         # Pinned so sample-projects changes can't break this repo's CI; bump deliberately.
@@ -169,12 +169,12 @@ jobs:
         path: scikit-build-sample-projects
         persist-credentials: false
 
-    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+    - uses: actions/setup-python@v7.1.0
       with:
         python-version: "3.13"
 
     - name: Setup nox
-      uses: wntrblm/nox@afa3983bbac3143bab5c8406244327581f76a3d7 # 2026.10.20
+      uses: wntrblm/nox@2026.10.20
 
     - name: Build sample projects
       run: nox -s sample_projects
@@ -185,7 +185,7 @@ jobs:
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
         persist-credentials: false
@@ -193,7 +193,7 @@ jobs:
     - name: Build SDist and wheel
       run: pipx run build
 
-    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+    - uses: actions/upload-artifact@v7.0.2
       with:
         path: dist/*
 
@@ -209,6 +209,6 @@ jobs:
     runs-on: ubuntu-slim
     steps:
      - name: Decide whether the needed jobs succeeded or failed
-       uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+       uses: re-actors/alls-green@v1.3.0
        with:
          jobs: ${{ toJSON(needs) }}
