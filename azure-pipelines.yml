@@ -9,12 +9,12 @@ jobs:
 
     strategy:
       matrix:
-        Python310:
+        Python311:
           python.arch: 'x86'
-          python.version: '3.10'
-        Python310-x64:
+          python.version: '3.11'
+        Python311-x64:
           python.arch: 'x64'
-          python.version: '3.10'
+          python.version: '3.11'
       maxParallel: 2
 
     steps:

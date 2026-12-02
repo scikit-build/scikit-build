@@ -6,7 +6,7 @@ try:
     import distutils.dir_util
     import distutils.sysconfig
 except ImportError:
-    import distutils  # Python < 3.10
+    import distutils  # Python >= 3.12, where stdlib distutils is gone
 
 import contextlib
 import os
