@@ -4,6 +4,12 @@ This is the list of changes to scikit-build between each release. For full detai
 
 <!-- START-BRIEF-CHANGELOG -->
 
+## Scikit-build 1.0.1
+
+### Bug fixes
+
+- The shipped CMake modules are now only added to `CMAKE_MODULE_PATH` for `skbuild.setup()` builds. Before, they shadowed the modules (such as `UseCython.cmake`) of any scikit-build-core project built in an environment with scikit-build installed. [#1245](https://github.com/scikit-build/scikit-build/issues/1245)
+
 ## Scikit-build 1.0.0
 
 The classic scikit-build backend has been replaced by [scikit-build-core](https://github.com/scikit-build/scikit-build-core)'s setuptools plugin. `skbuild.setup()` is now a thin wrapper around `scikit_build_core.setuptools.wrapper.setup()`, and scikit-build depends on `scikit-build-core[setuptools]`. Most packages — those that only use `from skbuild import setup` with the documented `cmake_*` keyword arguments — will continue to build unchanged. New projects are still encouraged to use scikit-build-core directly.
@@ -11,7 +17,7 @@ The classic scikit-build backend has been replaced by [scikit-build-core](https:
 What still works:
 
 - `from skbuild import setup` with `cmake_args`, `cmake_source_dir`, `cmake_install_dir`, `cmake_install_target`, and `cmake_process_manifest_hook`.
-- The shipped CMake modules (`find_package(PythonExtensions)`, `Cython`, `F2PY`, `NumPy`, ...), now provided via scikit-build-core's `cmake.module` entry point.
+- The shipped CMake modules (`find_package(PythonExtensions)`, `Cython`, `F2PY`, `NumPy`, ...), now provided via scikit-build-core's `cmake.module` entry point to `skbuild.setup()` builds.
 - The `SKBUILD` CMake variable is still set (now `"2"` instead of `TRUE`; both are truthy).
 - `setup.py build_ext --inplace` builds into the source tree without extra configuration.
 
