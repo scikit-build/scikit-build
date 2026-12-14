@@ -51,12 +51,6 @@ jobs:
 
     - uses: astral-sh/setup-uv@v10.3.2
 
-    - name: Set environment for Fortran compiler on MacOS
-      if: runner.os == 'macOS'
-      run: |
-        brew reinstall gfortran
-        echo "FC=gfortran" >> $GITHUB_ENV
-
     - name: Setup nox
       uses: wntrblm/nox@2026.10.20
       with:
