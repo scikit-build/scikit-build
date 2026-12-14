@@ -31,7 +31,7 @@ dependencies = [
 ]
 
 [project.entry-points."cmake.module"]
-skbuild = "skbuild.resources.cmake"
+skbuild = "skbuild.resources:cmake_module_dir"
 
 [project.urls]
 "Bug Tracker" = "https://github.com/scikit-build/scikit-build/issues"
