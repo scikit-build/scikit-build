@@ -29,8 +29,11 @@ _R = TypeVar("_R")
 def _with_cmake_modules(func: Callable[_P, _R]) -> Callable[_P, _R]:
     @functools.wraps(func)
     def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> _R:
-        _resources._enabled = True
-        return func(*args, **kwargs)
+        token = _resources._enabled.set(True)
+        try:
+            return func(*args, **kwargs)
+        finally:
+            _resources._enabled.reset(token)
 
     return wrapper
 
