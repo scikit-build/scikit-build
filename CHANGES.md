@@ -2,6 +2,8 @@
 
 This is the list of changes to scikit-build between each release. For full details, see the commit logs at <https://github.com/scikit-build/scikit-build>
 
+## Next Release
+
 <!-- START-BRIEF-CHANGELOG -->
 
 ## Scikit-build 1.0.1
