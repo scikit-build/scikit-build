@@ -12,12 +12,12 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'astral-sh/setup-uv@v10.3.2'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'codecov/codecov-action@v7.2.0'
         - 'cygwin/cygwin-install-action@v7.0.0'
         - 'pre-commit/action@v3.0.1'
         - 're-actors/alls-green@v1.3.0'
-        - 'wntrblm/nox@2026.10.20'
+        - 'wntrblm/nox@2026.12.24'
         - 'yezz123/setup-uv@v4.1'
 dependencies:
     'actions/cache@v4':
@@ -60,14 +60,14 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'astral-sh/setup-uv@v10.3.2':
-        ref: 'v10.3.2'
-        commit: 'sha1-07a047e608db84b3d8c06cd9a7c7dcc9c355c18e'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'codecov/codecov-action@v7.1.1':
-        ref: 'v7.1.1'
-        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
+    'codecov/codecov-action@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-84b928902c8a96b3233d9019a0c1384c2a593d32'
         owner_id: 8226205
         repo_id: 200299178
         uses:
@@ -96,9 +96,9 @@ dependencies:
         commit: 'sha1-b5b5b37504aa4183270bd3d855c52a67f212be35'
         owner_id: 46427759
         repo_id: 434447646
-    'wntrblm/nox@2026.10.20':
-        ref: '2026.10.20'
-        commit: 'sha1-afa3983bbac3143bab5c8406244327581f76a3d7'
+    'wntrblm/nox@2026.12.24':
+        ref: '2026.12.24'
+        commit: 'sha1-b3689f1eb44a10b092bb97edf1ff3c0096d7fd7d'
         owner_id: 80853958
         repo_id: 52413187
         uses:

@@ -49,10 +49,10 @@ jobs:
         fetch-depth: 0
         persist-credentials: false
 
-    - uses: astral-sh/setup-uv@v10.3.2
+    - uses: astral-sh/setup-uv@v10.4.2
 
     - name: Setup nox
-      uses: wntrblm/nox@2026.10.20
+      uses: wntrblm/nox@2026.12.24
       with:
         python-versions: "${{ matrix.python }}"
 
@@ -70,7 +70,7 @@ jobs:
       run: nox -s "tests-$PYTHON" -- --cov --cov-report=xml --cov-report=term --durations=20
 
     - name: Upload coverage report
-      uses: codecov/codecov-action@v7.1.1
+      uses: codecov/codecov-action@v7.2.0
       with:
         name: ${{ matrix.runs-on }}-${{ matrix.python }}
         verbose: true
@@ -120,7 +120,7 @@ jobs:
     - uses: yezz123/setup-uv@v4.1
 
     - name: Setup nox
-      uses: wntrblm/nox@2026.10.20
+      uses: wntrblm/nox@2026.12.24
 
     - uses: actions/setup-python@v7.1.0
       with:
@@ -134,7 +134,7 @@ jobs:
         nox -s tests-pypy3.11 -- --cov --cov-report=xml --cov-report=term --durations=20 "${deselect[@]}"
 
     - name: Upload coverage report
-      uses: codecov/codecov-action@v7.1.1
+      uses: codecov/codecov-action@v7.2.0
       with:
         name: ${{ runner.os }}-pypy3.11
         verbose: true
@@ -168,7 +168,7 @@ jobs:
         python-version: "3.13"
 
     - name: Setup nox
-      uses: wntrblm/nox@2026.10.20
+      uses: wntrblm/nox@2026.12.24
 
     - name: Build sample projects
       run: nox -s sample_projects
